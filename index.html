@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Naklejka NFC do opinii Google 12×12 cm – zaprogramowana, od 49 zł</title>
-<meta name="description" content="Naklejka NFC „Oceń nas w Google” 12×12 cm, czarna lub biała. Zaprogramowana pod Twój lokal – klient przykłada telefon i od razu wystawia opinię. Bez abonamentu, od 49 zł, wysyłka gratis od 3 szt.">
+<meta name="description" content="Naklejka NFC „Oceń nas w Google” 12×12 cm, czarna lub biała. Zaprogramowana pod Twój lokal – klient przykłada telefon i od razu wystawia opinię. Bez abonamentu, od 49 zł.">
 <link rel="canonical" href="https://fryczu7.github.io/naklejka-opinii/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="product">
@@ -47,7 +47,7 @@
     {"@type": "Question", "name": "Czy klient musi mieć aplikację?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Wystarczy odblokowany telefon. Po przyłożeniu pojawia się powiadomienie, a stuknięcie w nie otwiera formularz opinii o Twoim lokalu."}},
     {"@type": "Question", "name": "Na jakich telefonach działa naklejka NFC?", "acceptedAnswer": {"@type": "Answer", "text": "Na iPhone’ach od modelu XS wzwyż i na Androidach z NFC – czyli na prawie każdym telefonie z ostatnich lat."}},
     {"@type": "Question", "name": "Czy Google pozwala na takie naklejki?", "acceptedAnswer": {"@type": "Answer", "text": "Tak. Google zachęca firmy do proszenia klientów o opinie. Zabronione jest płacenie za opinie, rabaty w zamian i proszenie tylko zadowolonych. Naklejka otwiera zwykły formularz opinii."}},
-    {"@type": "Question", "name": "Ile kosztuje wysyłka?", "acceptedAnswer": {"@type": "Answer", "text": "Przy jednej naklejce doliczam koszt wysyłki. Od 3 sztuk wysyłka jest gratis. Wysyłam w ciągu 2 dni roboczych."}}
+    {"@type": "Question", "name": "Ile kosztuje wysyłka?", "acceptedAnswer": {"@type": "Answer", "text": "Koszt wysyłki doliczam do zamówienia i podaję go w potwierdzeniu. Wysyłam w ciągu 2 dni roboczych."}}
   ]
 }
 </script>
@@ -153,7 +153,7 @@ a{color:inherit}
 </head>
 <body>
 
-<div class="nk-gora">Zaprogramowana pod Twój lokal · wysyłka w 2 dni robocze · gratis od 3 szt.</div>
+<div class="nk-gora">Zaprogramowana pod Twój lokal · wysyłka w 2 dni robocze</div>
 <header class="nk-naglowek">
   <div class="nk-wrap">
     <a class="nk-logo" href="./"><i aria-hidden="true"></i>Naklejka Opinii</a>
@@ -172,7 +172,7 @@ a{color:inherit}
     <form class="nk-info" id="nk-formularz" novalidate>
       <h1>Naklejka NFC do opinii Google, zaprogramowana pod Twój lokal</h1>
       <p class="nk-lead">Klient przykłada telefon do naklejki i od razu widzi formularz opinii o Twoim lokalu. Bez aplikacji i bez kodu QR. Rozmiar 12 × 12 cm, naklejasz przy kasie, na stoliku albo na recepcji.</p>
-      <div class="nk-cena"><b id="nk-cena">119 zł</b><span id="nk-cena-szt">40 zł / szt.</span></div>
+      <div class="nk-cena"><b id="nk-cena">119 zł</b><span id="nk-cena-szt">40 zł / szt. + wysyłka</span></div>
 
       <fieldset class="nk-pole">
         <legend>Kolor</legend>
@@ -230,7 +230,7 @@ a{color:inherit}
       <details><summary>Na jakich telefonach działa?</summary><p>Na iPhone’ach od modelu XS wzwyż i na Androidach z NFC. Na Androidzie NFC jest zwykle włączone, bo używa go płatność telefonem.</p></details>
       <details><summary>Czy Google na to pozwala?</summary><p>Tak. Google zachęca firmy, żeby prosiły klientów o opinie. Zabronione jest płacenie za opinie, rabaty w zamian i proszenie tylko zadowolonych. Naklejka otwiera zwykły formularz opinii.</p></details>
       <details><summary>Skąd weźmiesz link do mojej wizytówki?</summary><p>Wystarczy nazwa lokalu i miasto. Link do opinii biorę z Twojego Profilu Firmy w Google. Przy kilku lokalach każda naklejka może prowadzić do innego.</p></details>
-      <details><summary>Ile kosztuje wysyłka i jak płacę?</summary><p>Przy jednej naklejce doliczam koszt wysyłki, od 3 sztuk wysyłka jest gratis. Po zamówieniu odzywam się z potwierdzeniem i danymi do przelewu albo BLIK. Wysyłam w ciągu 2 dni roboczych.</p></details>
+      <details><summary>Ile kosztuje wysyłka i jak płacę?</summary><p>Koszt wysyłki doliczam do zamówienia. Po zamówieniu odzywam się z potwierdzeniem i danymi do przelewu albo BLIK. Wysyłam w ciągu 2 dni roboczych.</p></details>
     </div>
   </div>
 </section>
@@ -300,7 +300,7 @@ function wybrany() { return USTAWIENIA.pakiety.find(p => p.ile == form.ile.value
 function odswiez() {
   const p = wybrany();
   document.getElementById("nk-cena").textContent = zl(p.cena);
-  document.getElementById("nk-cena-szt").textContent = p.ile === 1 ? "+ wysyłka" : `${zl(Math.round(p.cena / p.ile))} / szt. · wysyłka gratis`;
+  document.getElementById("nk-cena-szt").textContent = p.ile === 1 ? "+ wysyłka" : `${zl(Math.round(p.cena / p.ile))} / szt. + wysyłka`;
   document.getElementById("nk-zamow").textContent = "Zamów – " + zl(p.cena);
 }
 form.addEventListener("change", e => {
@@ -326,8 +326,11 @@ form.addEventListener("submit", e => {
   przycisk.disabled = true;
   przycisk.textContent = "Wysyłam…";
   /* zamówienie leci prosto na maila Michała (FormSubmit); gdy się nie uda – zostają przyciski WhatsApp/SMS/e-mail */
+  const stop = new AbortController();
+  setTimeout(() => stop.abort(), 8000);   // po 8 s bez odpowiedzi pokazujemy zapasowe przyciski
   fetch("https://formsubmit.co/ajax/" + USTAWIENIA.email, {
     method: "POST",
+    signal: stop.signal,
     headers: { "Content-Type": "application/json", "Accept": "application/json" },
     body: JSON.stringify({
       _subject: `Zamówienie: ${sztuk(p.ile)} (${form.kolor.value}) – ${zl(p.cena)} – ${lokal}`,
