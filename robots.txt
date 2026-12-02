@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fryczu7.github.io/naklejka-opinii/sitemap.xml
