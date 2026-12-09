@@ -353,6 +353,8 @@ a{color:inherit}
 const USTAWIENIA = {
   telefon: "+48 533 766 075",           // WhatsApp / SMS do zamówień
   email: "frycz.wideo@gmail.com",
+  // klucz z web3forms.com (wysyła zamówienia na maila); podmiana: python ../wstaw_klucz_web3forms.py <klucz>
+  web3formsKlucz: "WSTAW_KLUCZ_WEB3FORMS",
   pakiety: [
     { ile: 1,  cena: 49 },
     { ile: 3,  cena: 119, polecany: true },
@@ -433,18 +435,20 @@ form.addEventListener("submit", e => {
   const tekst = `Dzień dobry, zamawiam naklejki NFC do opinii Google.\nIlość: ${sztuk(p.ile)} – ${zl(p.cena)}\nKolor: ${form.kolor.value}\nLokal: ${lokal}\nTelefon: ${kontakt}`;
   const nr = USTAWIENIA.telefon.replace(/\D/g, "");
   const przycisk = document.getElementById("nk-zamow");
+  if (!/^[0-9a-f-]{30,}$/i.test(USTAWIENIA.web3formsKlucz)) { zapasowo(false); return; }   // bez klucza od razu przyciski
   przycisk.disabled = true;
   przycisk.textContent = "Wysyłam…";
-  /* zamówienie leci prosto na maila Michała (FormSubmit); gdy się nie uda – zostają przyciski WhatsApp/SMS/e-mail */
+  /* zamówienie leci prosto na maila Michała (Web3Forms); gdy się nie uda – zostają przyciski WhatsApp/SMS/e-mail */
   const stop = new AbortController();
   setTimeout(() => stop.abort(), 8000);   // po 8 s bez odpowiedzi pokazujemy zapasowe przyciski
-  fetch("https://formsubmit.co/ajax/" + USTAWIENIA.email, {
+  fetch("https://api.web3forms.com/submit", {
     method: "POST",
     signal: stop.signal,
     headers: { "Content-Type": "application/json", "Accept": "application/json" },
     body: JSON.stringify({
-      _subject: `Zamówienie: ${sztuk(p.ile)} (${form.kolor.value}) – ${zl(p.cena)} – ${lokal}`,
-      _template: "table",
+      access_key: USTAWIENIA.web3formsKlucz,
+      subject: `Zamówienie: ${sztuk(p.ile)} (${form.kolor.value}) – ${zl(p.cena)} – ${lokal}`,
+      from_name: "Naklejka Opinii – strona",
       "Ilość": sztuk(p.ile), "Cena": zl(p.cena), "Kolor": form.kolor.value, "Lokal": lokal, "Telefon klienta": kontakt
     })
   }).then(r => r.json()).then(d => {
@@ -456,11 +460,11 @@ form.addEventListener("submit", e => {
     wynik.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }).catch(() => {
     przycisk.disabled = false; odswiez();
-    zapasowo();
+    zapasowo(true);
   });
-  function zapasowo() {
+  function zapasowo(blad) {
   wynik.hidden = false;
-  wynik.innerHTML = `<b>Nie udało się wysłać automatycznie. Wyślij zamówienie jednym z przycisków, a odezwę się z potwierdzeniem.</b>
+  wynik.innerHTML = `<b>${blad ? "Nie udało się wysłać automatycznie. Wyślij" : "Ostatni krok: wyślij"} zamówienie jednym z przycisków – treść jest już wpisana. Odezwę się z potwierdzeniem i danymi do płatności.</b>
     <div class="nk-wynik-przyciski">
       <a class="nk-btn" href="https://wa.me/${nr}?text=${encodeURIComponent(tekst)}" target="_blank" rel="noopener">WhatsApp</a>
       <a class="nk-btn nk-btn--jasny" href="sms:+${nr}?body=${encodeURIComponent(tekst)}">SMS</a>
