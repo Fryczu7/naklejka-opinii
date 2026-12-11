@@ -1,6 +1,6 @@
 """Generuje dane produktu dla Google z jednego miejsca:
 - blok JSON-LD (Product + Offer na każdy pakiet) wstawiany do index.html między znacznikami,
-- plik produktow.tsv do wgrania w Merchant Center (8 pozycji: 4 pakiety × 2 kolory).
+- plik produktow.tsv do wgrania w Merchant Center (pakiety z USTAWIENIA × 2 kolory).
 
 Ceny MUSZĄ się zgadzać z USTAWIENIA w index.html – skrypt je stamtąd czyta.
 Uruchomienie: python narzedzia/generuj_dane.py
@@ -19,8 +19,8 @@ DNI_OBSLUGI = (0, 2)   # wysyłka w ciągu 2 dni roboczych
 DNI_DOSTAWY = (1, 2)   # paczkomat/kurier po Polsce
 
 html = STRONA.read_text(encoding="utf-8")
-pakiety = [(int(a), int(b)) for a, b in re.findall(r"\{\s*ile:\s*(\d+),\s*cena:\s*(\d+)", html)]
-assert len(pakiety) == 4, f"Oczekiwano 4 pakietów w USTAWIENIA, jest {len(pakiety)}"
+pakiety = [(int(a), float(b)) for a, b in re.findall(r"\{\s*ile:\s*(\d+),\s*cena:\s*([\d.]+)", html)]
+assert len(pakiety) >= 1, "Brak pakietów w USTAWIENIA w index.html"
 
 zwroty = {
     "@type": "MerchantReturnPolicy",
@@ -58,7 +58,7 @@ for ile, cena in pakiety:
         "@type": "Offer",
         "name": sztuk(ile),
         "sku": f"NFC-OPINIE-{ile}",
-        "price": f"{cena}.00",
+        "price": f"{cena:.2f}",
         "priceCurrency": "PLN",
         "availability": "https://schema.org/InStock",
         "itemCondition": "https://schema.org/NewCondition",
@@ -105,7 +105,7 @@ for ile, cena in pakiety:
         wiersze.append("\t".join([
             f"NFC-{slug}-{ile}", "NFC-OPINIE", tytul, opis,
             f"{ADRES}?ile={ile}&kolor={slug}", ADRES + "img/" + (foto if ile == 1 else foto3),
-            ADRES + "img/jak-dziala.webp", "in_stock", f"{cena}.00 PLN", "new", "Naklejka Opinii", "no",
+            ADRES + "img/jak-dziala.webp", "in_stock", f"{cena:.2f} PLN", "new", "Naklejka Opinii", "no",
             "" if ile == 1 else str(ile), Kolor, "12x12 cm", "976",  # 976 = Signs (Office Supplies > ... ) – kategoria Google
             "" if WYSYLKA_ZL is None else f"PL:::{WYSYLKA_ZL:.2f} PLN",
         ]))
